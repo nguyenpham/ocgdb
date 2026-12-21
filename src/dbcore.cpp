@@ -157,6 +157,18 @@ banksia::ChessVariant DbCore::readVariant(SQLite::Database& db)
     return banksia::string2ChessVariant(s);
 }
 
+/// The variant written into Info's row 'Variant': ocgdb-xq writes xiangqi, or jieqi, nothing else;
+/// ocgdb keeps the variant as it is. Reading stays as the file says: a chess database says
+/// 'standard' and ocgdb-xq must refuse it.
+banksia::ChessVariant DbCore::infoVariant(banksia::ChessVariant variant)
+{
+#ifdef _XIANGQI_
+    return variant == banksia::ChessVariant::jieqi ? banksia::ChessVariant::jieqi : banksia::ChessVariant::xq;
+#else
+    return variant;
+#endif
+}
+
 void DbCore::refreshInfoCounts(SQLite::Database& db)
 {
     static const std::vector<std::pair<std::string, std::string>> counted {

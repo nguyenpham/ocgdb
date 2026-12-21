@@ -155,6 +155,7 @@ check "round trip" "8|8" \
 echo "== xiangqi and jieqi"
 "$OCGDB_XQ" -create -pgn "$DATA/xq.pgn" -db "$TMP/x.ocgdb.db3" > /dev/null 2>&1
 check "xiangqi: create" "6" "$(sqlv "$OCGDB_XQ" "$TMP/x.ocgdb.db3" "SELECT COUNT(*) FROM Games")"
+check "xiangqi: Info Variant is xiangqi" "xiangqi" "$(sqlv "$OCGDB_XQ" "$TMP/x.ocgdb.db3" "SELECT Value FROM Info WHERE Name = 'Variant'")"
 "$OCGDB_XQ" -export -db "$TMP/x.ocgdb.db3" -pgn "$TMP/x.pgn" > /dev/null 2>&1
 check "xiangqi: export = input" "" "$(diff <(plain "$DATA/xq.pgn") <(plain "$TMP/x.pgn"))"
 "$OCGDB_XQ" -create -pgn "$DATA/xq.pgn" -db "$TMP/x1.ocgdb.db3" -o moves1 > /dev/null 2>&1
@@ -163,6 +164,7 @@ check "xiangqi: Moves1 = Moves2" "$(found "$OCGDB_XQ" -db "$TMP/x.ocgdb.db3" -q 
 check "xiangqi: start position" "6" "$(found "$OCGDB_XQ" -db "$TMP/x.ocgdb.db3" -q "R = 2 and C = 2 and ply = 0")"
 "$OCGDB_XQ" -create -variant jieqi -pgn "$DATA/jieqi.pgn" -db "$TMP/j.ocgdb.db3" > "$TMP/log" 2>&1
 check "jieqi: create, no error" "6" "$(sqlv "$OCGDB_XQ" "$TMP/j.ocgdb.db3" "SELECT COUNT(*) FROM Games")"
+check "jieqi: Info Variant is jieqi" "jieqi" "$(sqlv "$OCGDB_XQ" "$TMP/j.ocgdb.db3" "SELECT Value FROM Info WHERE Name = 'Variant'")"
 check "jieqi: no games with errors" "" "$(grep 'with errors' "$TMP/log")"
 "$OCGDB_XQ" -export -db "$TMP/j.ocgdb.db3" -pgn "$TMP/j.pgn" > /dev/null 2>&1
 check "jieqi: export = input" "" "$(diff <(plain "$DATA/jieqi.pgn") <(plain "$TMP/j.pgn"))"

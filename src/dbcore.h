@@ -31,6 +31,8 @@ namespace ocgdb {
 
         /// the Variant row of the Info table; `none` if there is none
         static banksia::ChessVariant readVariant(SQLite::Database& db);
+        /// the variant to write into Info: ocgdb-xq xiangqi or jieqi only
+        static banksia::ChessVariant infoVariant(banksia::ChessVariant variant);
 
         /// counts the rows of the tables the Info table describes and stores them
         static void refreshInfoCounts(SQLite::Database& db);

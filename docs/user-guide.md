@@ -191,7 +191,8 @@ A database is one SQLite file. Its name should end with `.ocgdb.db3` (`banksiama
 
 A database holds the games of **one variant**, written in its Info table (`Variant`): `standard`,
 `chess960`, `xiangqi` or `jieqi`. `ocgdb` opens only chess and chess960 databases, `ocgdb-xq`
-only xiangqi and jieqi ones; each tells you to use the other when it is given the wrong kind.
+only xiangqi and jieqi ones; each tells you to use the other when it is given the wrong kind. `ocgdb-xq`
+writes `xiangqi` into a database it makes, or `jieqi` for jieqi games: never another value.
 
 ### 5.2 Games, IDs and names
 

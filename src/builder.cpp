@@ -261,7 +261,7 @@ bool Builder::createDb(const std::string& path)
         setInfo(db, "Data Structure Version", VersionDatabaseString);
         setInfo(db, "Type", "OCGDB");
         setInfo(db, "Version", VersionUserDatabaseString); // User Data version
-        setInfo(db, "Variant", banksia::chessVariant2String(variant));
+        setInfo(db, "Variant", banksia::chessVariant2String(infoVariant(variant)));
         setInfo(db, "License", "free");
         setInfo(db, "Description", paraRecord.desc);
         setInfo(db, "Generator", "ocgdb " + VersionString);
