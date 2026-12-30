@@ -142,7 +142,7 @@ void PGNRead::processDataBlock(char* buffer, long sz, bool connectBlock)
             case ParsingState::tagName: // name tag
             {
                 assert(tagName || leading);
-                if (!isalpha(ch)) {
+                if (!banksia::isAlpha(ch)) {
                     if (ch <= ' ') {
                         *p = 0; // end of the tag name
                         st = ParsingState::tag_after;

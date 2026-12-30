@@ -1653,7 +1653,7 @@ bool BoardCore::fromMoveList(const PgnRecord& record, Notation notation, ParseVa
 
         switch (st) {
             case State::none:
-                if (isalpha(ch)) { // ch < 128 to avoid some Unicode
+                if (isAlpha(ch)) { // ch < 128 to avoid some Unicode
                     moveString = ch;
                     st = State::move;
                 } else if (ch == '!' || ch == '?') {
@@ -1688,13 +1688,13 @@ bool BoardCore::fromMoveList(const PgnRecord& record, Notation notation, ParseVa
                     } else {
                         /// something wrong
                     }
-                } else if (isdigit(ch)) {
+                } else if (isDigit(ch)) {
                     st = State::counter;
                 }
                 break;
 
             case State::move:
-                if (isalnum(ch) || ch == '=' || ch == '+' || (ch == '-' && (prevch == 'O' || prevch == '0'))
+                if (isAlnum(ch) || ch == '=' || ch == '+' || (ch == '-' && (prevch == 'O' || prevch == '0'))
                     || isMoveTextChar(ch)) { // O-O
                     moveString += ch;
                 } else {
@@ -1790,7 +1790,7 @@ bool BoardCore::fromMoveList(const PgnRecord& record, Notation notation, ParseVa
 
 
             case State::counter:
-                if (isalnum(ch)) {
+                if (isAlnum(ch)) {
                     break;
                 }
                 if (ch != '.') { // && ch != ')') {
@@ -1872,7 +1872,7 @@ bool BoardCore::_fromMoveList(const PgnRecord& record, Notation notation, MoveFo
         assert(!ss.empty());
 
         /// Ignore string with $ such as $10 (from Lichess games)
-        if (ss.at(0) == '$' && ss.length() > 1 && std::isdigit(ss.at(1))) {
+        if (ss.at(0) == '$' && ss.length() > 1 && isDigit(ss.at(1))) {
             continue;
         }
 
@@ -2447,10 +2447,10 @@ std::set<ChessVariant> BoardCore::detectVariantFromFENString(const std::string& 
         if (ch == '/') {
             slashCnt++;
         } else {
-            if (std::isalpha(ch)) {
+            if (isAlpha(ch)) {
                 board.push_back(ch);
                 if (ch == 'X' || ch == 'x') jieqiCnt++;
-            } else if (std::isdigit(ch)) {
+            } else if (isDigit(ch)) {
                 int k = ch - '0';
                 for (auto i = 0; i < k; ++i)
                     board.push_back(' ');
@@ -2476,7 +2476,7 @@ std::set<ChessVariant> BoardCore::detectVariantFromFENString(const std::string& 
             [[maybe_unused]] auto stdCnt = 0;
             for (auto&& ch : s) {
                 [[maybe_unused]] auto v = ChessVariant::standard;
-                if (std::isalpha(ch)) {
+                if (isAlpha(ch)) {
                     switch (ch) {
                         case 'K':
                             if (board.at(60) != 'K' || board.at(63) != 'R') {

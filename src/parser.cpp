@@ -131,9 +131,9 @@ int Node::selectSquare(const char* s)
         if (len > 2) return -1;
 
         // column
-        if (isalpha(*s)) {
+        if (banksia::isAlpha(*s)) {
             // row -> square
-            if (isdigit(*(s + 1))) {
+            if (banksia::isDigit(*(s + 1))) {
                 auto pos = coordinate2pos(s);
                 if (pos >= 0) {
                     if (!squareBB) {
@@ -192,9 +192,9 @@ int Node::selectSquare(const char* s)
         if (len > 2) return -1;
 
         // column
-        if (isalpha(*s)) {
+        if (banksia::isAlpha(*s)) {
             // row -> square
-            if (isdigit(*(s + 1))) {
+            if (banksia::isDigit(*(s + 1))) {
                 auto pos = xqCoordinate2pos(s);
                 if (pos >= 0) {
                     if (!squareBB) {
@@ -276,7 +276,7 @@ int Node::selectSquare(const std::string& from, const std::string& to)
             auto fch = from[0], tch = to[0];
 
             // column
-            if (isalpha(fch) && isalpha(tch)) {
+            if (banksia::isAlpha(fch) && banksia::isAlpha(tch)) {
                 if (fch > tch) std::swap(fch, tch);
 
                 if (!squareBB) {
@@ -293,7 +293,7 @@ int Node::selectSquare(const std::string& from, const std::string& to)
                 return 1;
             }
 
-            if (isdigit(fch) && isdigit(tch)) {
+            if (banksia::isDigit(fch) && banksia::isDigit(tch)) {
                 if (fch > tch) std::swap(fch, tch);
 
                 if (!squareBB) {
@@ -342,7 +342,7 @@ int Node::selectSquare(const std::string& from, const std::string& to)
             auto fch = from[0], tch = to[0];
 
             // column
-            if (isalpha(fch) && isalpha(tch)) {
+            if (banksia::isAlpha(fch) && banksia::isAlpha(tch)) {
                 if (fch > tch) std::swap(fch, tch);
 
                 if (!squareBB) {
@@ -359,7 +359,7 @@ int Node::selectSquare(const std::string& from, const std::string& to)
                 return 1;
             }
 
-            if (isdigit(fch) && isdigit(tch)) {
+            if (banksia::isDigit(fch) && banksia::isDigit(tch)) {
                 if (fch > tch) std::swap(fch, tch);
 
                 if (!squareBB) {
@@ -1220,7 +1220,7 @@ bool Parser::parse_movespec(const std::string& str, MoveSpec& spec) const
     const auto len = s.size();
 
     auto squareAt = [&](size_t k) -> int {
-        if (k + 1 < len && isalpha(s[k]) && isdigit(s[k + 1])) {
+        if (k + 1 < len && banksia::isAlpha(s[k]) && banksia::isDigit(s[k + 1])) {
             return squareToPos(variant, s.c_str() + k);
         }
         return -1;
@@ -1232,11 +1232,11 @@ bool Parser::parse_movespec(const std::string& str, MoveSpec& spec) const
     auto isColumn = [&](char ch) { return ch >= 'a' && ch < 'a' + columnCnt; };
 
     size_t k = 0;
-    if (isalpha(s[0]) && squareAt(0) < 0) {
+    if (banksia::isAlpha(s[0]) && squareAt(0) < 0) {
         auto type = pieceTypeOf(s[0]);
         if (type >= 0) {
             spec.pieceType = type;
-            spec.side = isupper(s[0]) ? banksia::Side::white : banksia::Side::black;
+            spec.side = banksia::isUpper(s[0]) ? banksia::Side::white : banksia::Side::black;
             k = 1;
         }
     }
@@ -1463,7 +1463,7 @@ Node* Parser::parse_piecename(size_t& from)
                 /// which made every xiangqi pattern piece after the advisor the wrong type)
                 auto typeCnt = banksia::isXqFamily(variant) ? 7 : 6;
                 node->pieceType = banksia::KING + ((t - pieceNames) % typeCnt);
-                node->pieceSide = isupper(ch) ? banksia::Side::white : banksia::Side::black;
+                node->pieceSide = banksia::isUpper(ch) ? banksia::Side::white : banksia::Side::black;
             }
 
             if (len < word.string.size()) {
@@ -1536,7 +1536,7 @@ std::vector<LexWord> Parser::lexParse(const char* s)
                             ok = f.find_first_not_of("KQkqABCDEFGHabcdefgh-") == std::string::npos;
                             break;
                         case 3:
-                            ok = f == "-" || (f.size() == 2 && isalpha(f[0]) && isdigit(f[1]));
+                            ok = f == "-" || (f.size() == 2 && banksia::isAlpha(f[0]) && banksia::isDigit(f[1]));
                             break;
                         default:
                             ok = f.find_first_not_of("0123456789") == std::string::npos;

@@ -87,7 +87,7 @@ void WXFRead::processDataBlock(char* buffer, long sz, bool connectBlock)
         if ('A' <= ch && ch <= 'Z') {
             for (auto i = 0; WXFTags[i]; i++) {
                 auto len = strlen(WXFTags[i]);
-                if (memcmp(p, WXFTags[i], len) == 0 && !isalnum(*(p + len))) {
+                if (memcmp(p, WXFTags[i], len) == 0 && !banksia::isAlnum(*(p + len))) {
                     if (!tagBegin) {
                         tagBegin = p;
                     }
@@ -115,7 +115,7 @@ void WXFRead::processDataBlock(char* buffer, long sz, bool connectBlock)
 
 
                     /// whitespaces
-                    while (p < end && *p && *p != '\n' && *p != '\r' && !isalnum(*p)) {
+                    while (p < end && *p && *p != '\n' && *p != '\r' && !banksia::isAlnum(*p)) {
                         p++;
                     }
                     /// EOL
