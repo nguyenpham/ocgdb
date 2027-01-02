@@ -87,3 +87,9 @@ OCGDB is a database tool, so the parts of the Banksia core that play games are n
 | engine-analysis comment parsing, move evaluation symbols (`!?`), the Vietnamese and Chinese notations | comments are stored as text; evaluation symbols and NAGs are read and dropped |
 
 Each place where a call into a left-out part was removed is marked `OCGDB:` in the source.
+
+## Ported fixes
+
+- 2027-01-02, from Banksia GUI: `ChessBoard::pieceList_takeback()` had no end to its search for a free slot when a promotion was taken back. In a legal game
+  there may be none (`1. b4 Nf6 2. b5 Ne4 3. b6 Nc3 4. bxa7 d5 5. axb8=Q Nxd1 6. Qxc8 Qxc8`): a release build wrote past the piece list, or a captured pawn was left out of it. The list is now made anew
+  from the board. `Move` and `Hist` have values from the start. Checked: 2,000 random games taken back, 735 wrong before, 0 after; `make`, `tests/run-tests.sh` 56/56.
